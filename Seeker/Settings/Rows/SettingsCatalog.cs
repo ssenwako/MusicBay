@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Macho Vidal
+// Modified: Player section with the lyrics switch
+
 using AndroidX.AppCompat.App;
 using Common;
 using Seeker.Helpers;
@@ -42,6 +45,20 @@ namespace Seeker.Settings.Rows
         public static List<SettingRow> Build(ISettingsHost host)
         {
             var rows = new List<SettingRow>();
+
+            // ============================== PLAYER ==============================
+            rows.Add(new HeaderRow { Id = "h.player", TitleRes = Resource.String.section_player });
+
+            rows.Add(new ToggleRow
+            {
+                Id = "player.lyrics",
+                TitleRes = Resource.String.lyrics_title,
+                SubtitleRes = Resource.String.lyrics_setting_subtitle,
+                KeywordsRes = Resource.String.keywords_lyrics,
+                IconRes = Resource.Drawable.ic_lyrics_24,
+                Getter = () => Seeker.Player.Lyrics.Enabled(host.Activity),
+                Setter = v => Seeker.Player.Lyrics.SetEnabled(host.Activity, v),
+            });
 
             // ============================== DOWNLOADS ==============================
             rows.Add(new HeaderRow { Id = "h.downloads", TitleRes = Resource.String.section_downloads });

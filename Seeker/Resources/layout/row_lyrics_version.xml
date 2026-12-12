@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/MB.SourceRow">
+
+    <LinearLayout
+        style="@style/MB.SourceText"
+        android:layout_marginStart="0dp">
+
+        <TextView
+            android:id="@+id/version_title"
+            style="@style/MB.SourceTitle"
+            android:ellipsize="end"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/version_detail"
+            style="@style/MB.SourceDetail"
+            android:ellipsize="end"
+            android:maxLines="2" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/version_check"
+        style="@style/MB.SourceCheck" />
+</LinearLayout>

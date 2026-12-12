@@ -31,6 +31,7 @@ Everything MusicBay added is in `Seeker/Player/`. The rest is mostly Seeker's So
 | `LibraryFragment.cs` | Library tab: search, songs, albums, artists, playlists, folder picker |
 | `SongListActivity.cs`, `PlaylistActivity.cs` | Album or artist page, playlist page |
 | `NowPlayingActivity.cs`, `MiniPlayer.cs`, `SoundActivity.cs` | Player screen, mini player, output and EQ screen |
+| `Lyrics.cs`, `LyricsActivity.cs` | Lyrics from LRCLIB, off by default (Settings, Player). Each song's pick is one JSON file in app storage, keyed by its tags. The lyrics page slides in from the left of the player; its sheet lists LRCLIB's other results. Search, ranking and LRC parsing are in `Common/LrcLib.cs` |
 | `AppUpdater.cs` | Update prompt |
 | `StreamDownloads.cs` | Downloads streamed songs: TagLibSharp writes the tags and cover, MediaStore saves them to `Music/MusicBay/<Artist> - <Album>/` so each album is one folder |
 | `Walkthrough.cs` | First-run tour, only on a fresh install (first install time equals last update time) |

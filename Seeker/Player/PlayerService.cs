@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 Macho Vidal
+ * Modified: fetch the lyrics of each song that starts
  *
  * This file is part of MusicBay
  *
@@ -204,6 +206,7 @@ namespace Seeker.Player
             if (song == null) { Stop(); return; }
             if (song.StreamId == null) { MediaLibrary.AddRecent(this, song.Id); } else { StreamHistory.Add(this, song); }
             LoadSessionArt(song);
+            Lyrics.Prefetch(this, song);
 
             player?.Release();
             prepared = false;

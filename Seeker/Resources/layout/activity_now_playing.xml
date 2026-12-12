@@ -37,6 +37,17 @@
                 android:layout_marginEnd="-12dp">
 
                 <ImageButton
+                    android:id="@+id/np_lyrics"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="start"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/lyrics_title"
+                    android:src="@drawable/ic_lyrics_24"
+                    android:tint="?attr/cellTextColor"
+                    android:visibility="gone" />
+
+                <ImageButton
                     android:id="@+id/np_close"
                     android:layout_width="96dp"
                     android:layout_height="48dp"

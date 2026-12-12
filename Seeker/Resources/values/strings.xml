@@ -194,6 +194,7 @@
     <string name="filter_min_bitrate_label">Min bitrate</string>
     <string name="type_chatroom_ticker_message">Ticker message</string>
 
+    <string name="section_player">Player</string>
     <string name="section_downloads">Downloads</string>
     <string name="section_search">Search</string>
     <string name="section_general">General</string>
@@ -1063,6 +1064,21 @@
     <string name="player_repeat">Repeat</string>
     <string name="player_seek">Playback position</string>
     <string name="queue_title">Queue</string>
+    <string name="lyrics_back">Back to player</string>
+    <string name="lyrics_versions">Other lyrics</string>
+    <string name="lyrics_searching">Searching LRCLIB…</string>
+    <string name="lyrics_not_found">No lyrics found for this song</string>
+    <string name="lyrics_failed">Could not reach LRCLIB</string>
+    <string name="lyrics_search_again">Search again</string>
+    <string name="lyrics_instrumental">Instrumental</string>
+    <string name="lyrics_not_synced">These lyrics are not synced to the song</string>
+    <string name="lyrics_synced">Synced</string>
+    <string name="lyrics_plain">Not synced</string>
+    <string name="lyrics_versions_none">LRCLIB has no lyrics for this song</string>
+    <string name="lyrics_credit">Lyrics from LRCLIB</string>
+    <string name="lyrics_title">Lyrics</string>
+    <string name="lyrics_setting_subtitle">Find synced lyrics on lrclib.net for the songs you play and keep them on this phone. Sends each song\'s title, artist and album to LRCLIB.</string>
+    <string name="keywords_lyrics">karaoke lrc lrclib words sing</string>
     <string name="greeting_morning">Good morning</string>
     <string name="greeting_afternoon">Good afternoon</string>
     <string name="greeting_evening">Good evening</string>

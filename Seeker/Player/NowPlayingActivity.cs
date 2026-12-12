@@ -1,5 +1,7 @@
 /*
  * Copyright (c) 2026 Arsen
+ * Copyright (c) 2026 Macho Vidal
+ * Modified: lyrics button, top left, opening LyricsActivity
  *
  * This file is part of MusicBay
  *
@@ -32,7 +34,7 @@ using System.Threading.Tasks;
 
 namespace Seeker.Player
 {
-    // shortcut: no lyrics button yet (nothing to put behind it), and no artwork shared-element transition.
+    // shortcut: no artwork shared-element transition.
     [Activity(Label = "@string/app_name", Theme = "@style/AppTheme.NoActionBar", Exported = false, ParentActivity = typeof(MainActivity))]
     public class NowPlayingActivity : ThemeableActivity
     {
@@ -47,7 +49,7 @@ namespace Seeker.Player
         ImageView backdrop, art, outputIcon;
         TextView title, artist, format, elapsed, total, outputLabel;
         SeekBar seek;
-        ImageButton play, shuffle, repeat;
+        ImageButton play, shuffle, repeat, lyrics;
         Handler handler;
         bool dragging;
         bool alive;
@@ -94,6 +96,13 @@ namespace Seeker.Player
             FindViewById(Resource.Id.np_close).Click += (s, e) => Finish();
             FindViewById(Resource.Id.np_queue).Click += (s, e) => ShowQueue();
             FindViewById(Resource.Id.np_sound).Click += (s, e) => StartActivity(new Intent(this, typeof(SoundActivity)));
+            lyrics = FindViewById<ImageButton>(Resource.Id.np_lyrics);
+            lyrics.Click += (s, e) =>
+            {
+                // from the left, mirroring Sound on the right
+                StartActivity(new Intent(this, typeof(LyricsActivity)));
+                OverridePendingTransition(Resource.Animation.mb_push_in_reverse, Resource.Animation.mb_push_out_reverse);
+            };
             FindViewById(Resource.Id.np_output).Click += (s, e) => AudioOutput.OpenPicker(this);
             FindViewById(Resource.Id.np_add).Click += (s, e) => { if (Playback.Current != null) { SongActions.AddToPlaylist(this, new[] { Playback.Current }); } };
             play.Click += (s, e) => Playback.Send(this, Playback.ActionToggle);
@@ -114,6 +123,7 @@ namespace Seeker.Player
         {
             base.OnStart();
             alive = true;
+            lyrics.Visibility = Lyrics.Enabled(this) ? ViewStates.Visible : ViewStates.Gone;
             Playback.Changed += Refresh;
             Refresh();
             Tick();
